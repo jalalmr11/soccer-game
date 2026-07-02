@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Football Mini Match</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section id="startScreen" class="screen screen-active">
+      <div class="menu-panel">
+        <p class="eyebrow">90 Second Match</p>
+        <h1>Canvas Football</h1>
+        <p class="tagline">Red shirts against blue shirts in a quick, arcade-style football match.</p>
+
+        <label class="difficulty-label" for="difficulty">Difficulty</label>
+        <select id="difficulty" class="difficulty-select">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <div class="menu-actions">
+          <button id="playButton" class="primary-button">Play</button>
+          <button id="instructionsButton" class="secondary-button">Instructions</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="instructionsScreen" class="screen">
+      <div class="menu-panel compact-panel">
+        <h2>Controls</h2>
+        <div class="instruction-grid">
+          <span>W</span><p>Move up</p>
+          <span>S</span><p>Move down</p>
+          <span>A</span><p>Move left</p>
+          <span>D</span><p>Move right</p>
+          <span>Space</span><p>Shoot the ball</p>
+        </div>
+        <p class="small-copy">Score into the right goal. Manage stamina: sprinting around drains it, standing off the ball restores it.</p>
+        <button id="backButton" class="secondary-button wide-button">Back</button>
+      </div>
+    </section>
+
+    <section id="matchScreen" class="screen">
+      <div class="hud">
+        <div class="hud-card">
+          <span class="hud-label">Red</span>
+          <strong id="playerScore">0</strong>
+        </div>
+        <div class="hud-card timer-card">
+          <span class="hud-label">Time</span>
+          <strong id="timer">90</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Blue</span>
+          <strong id="aiScore">0</strong>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Football mini game canvas"></canvas>
+      </div>
+      <div class="mobile-controls" aria-label="Touch controls">
+        <button data-touch="up">W</button>
+        <div>
+          <button data-touch="left">A</button>
+          <button data-touch="down">S</button>
+          <button data-touch="right">D</button>
+        </div>
+        <button data-touch="shoot" class="shoot-touch">Shoot</button>
+      </div>
+    </section>
+
+    <section id="endScreen" class="screen">
+      <div class="menu-panel compact-panel">
+        <p class="eyebrow">Full Time</p>
+        <h2 id="resultTitle">Draw</h2>
+        <p id="finalScore" class="final-score">Red 0 - 0 Blue</p>
+        <button id="playAgainButton" class="primary-button wide-button">Play Again</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
